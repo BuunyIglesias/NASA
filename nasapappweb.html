@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NASA Quiz App</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .question {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>NASA Quiz App</h1>
+    <button id="start-quiz">Start Quiz</button>
+    <div id="quiz-container"></div>
+
+    <script>
+        document.getElementById('start-quiz').addEventListener('click', function() {
+            Papa.parse('questions.csv', {
+                download: true,
+                header: true,
+                complete: function(results) {
+                    displayQuestions(results.data);
+                }
+            });
+        });
+
+        function displayQuestions(questions) {
+            const quizContainer = document.getElementById('quiz-container');
+            quizContainer.innerHTML = '';
+
+            questions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.classList.add('question');
+
+                questionDiv.innerHTML = `
+                    <h2>Question ${index + 1}: ${q.Question}</h2>
+                    <ul>
+                        <li>${q.Option1}</li>
+                        <li>${q.Option2}</li>
+                        <li>${q.Option3}</li>
+                        <li>${q.Option4}</li>
+                    </ul>
+                `;
+                quizContainer.appendChild(questionDiv);
+            });
+        }
+    </script>
+</body>
+</html>
